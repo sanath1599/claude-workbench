@@ -33,7 +33,7 @@ List every hop where one process calls or messages another, including third part
 
 For each hop, ask the five questions below and write the answer next to it. Use `references/failure-modes.md` to find the mitigation and the test for each.
 
-1. It times out and you do not know if it happened. What is safe to do next?
+1. It times out and you do not know if it happened. What is safe to do next, and what still triggers that step once a mirror or cache has caught up?
 2. It is delivered twice. What stops the second effect?
 3. It arrives late or after a newer message. What decides which wins?
 4. The dependency is slow or down for ten minutes. What does the caller do, and what protects the rest of the system?
@@ -69,7 +69,7 @@ Write the actual values: timeout per call, total deadline, backoff base and cap,
 
 ### 5. Prove it
 
-For each mitigation write the test from the last column of the reference table, and run it. Failure tests that matter most: replay the same event twice; kill the process between the write and the publish; make the dependency return 500 and then hang; fill the queue; deliver messages out of order. Use `planning-tests` for how to place them, and for Temporal replay and time-skipping tests.
+For each mitigation write the test from the last column of the reference table, and run it. Failure tests that matter most: replay the same event twice; kill the process between the write and the publish; make the dependency return 500 and then hang; fill the queue; deliver messages out of order. For a lost reply, refresh the local mirror or cache (as the event feed would) before the retry; a test that retries on stale state passes while production never reaches the recovery step. Run two callers on the same record at once; a "someone else already did it" branch must not carry on from a stale decision. Use `planning-tests` for how to place them, and for Temporal replay and time-skipping tests.
 
 **Done when:** each critical mechanism has a test that fails when the mechanism is removed. Run it with the mechanism removed once to see it fail.
 
