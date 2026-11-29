@@ -44,6 +44,7 @@ Each project's git policy lives in `.claude/workbench.json`, and that file wins.
    - Run a code review (the `code-review` skill or engineering-craft) before merging or deploying.
    - "Push, create a PR to main and merge it" means do all three, then report the PR URL and merge commit.
    - Cloud sessions work on a feature branch and never merge to main; the local session merges after re-running the checks (kickoff:landing-cloud-work).
+   - Squash-merging on a Vercel Hobby repo: `gh pr merge N --squash --author-email {{wb.git_author_email}}`. The flag sets the author only when the owner's account opened the PR. For a bot PR such as dependabot's, GitHub credits the squash commit to the bot whatever the flag says. Vercel deployed those commits anyway (seen 2026-11-29), so confirm the production deploy instead of rewriting the merge.
    - After a squash merge, cut the next branch from the updated main (`git fetch && git switch -c <next> origin/main`) instead of reusing the merged branch. A reused branch carries its already-merged commits into the next PR, so the diff repeats and PR scanners such as GitGuardian flag them again.
 
 ## Quick reference
@@ -55,6 +56,7 @@ Each project's git policy lives in `.claude/workbench.json`, and that file wins.
 | Owner said "only commit when I ask" | `commits: on-request`; stop after tests pass |
 | Owner said "every commit on its own branch" | `branchPolicy: branch-per-commit`; `git switch -c <change-name>` before each commit |
 | Secret-scan block | remove the secret, never bypass; rotation if it ever left the machine |
+| Squash-merge on a Vercel Hobby repo | `gh pr merge --squash --author-email {{wb.git_author_email}}`; a bot-opened PR keeps the bot as author, so check the deploy |
 | Next milestone after a squash merge | a fresh branch from `origin/main`, not the merged branch |
 
 ## Verification
