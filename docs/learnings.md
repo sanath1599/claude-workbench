@@ -68,3 +68,4 @@ Entries from real projects that were folded into skills, newest first. Format: `
 2026-11-25 · workbench:committing-and-pushing · after a squash merge cut the next branch from origin/main; a reused branch re-sends merged commits and PR scanners re-flag them · session (unattended Orca build)
 2026-11-27 · ops-and-sre:releasing-safely · pg_dump must match the server's major version (Docker postgres:<major>, libpq env vars); check Preview does not share the production database before testing writes there · AutoInterview salary-currency release session
 2026-11-29 · engineering-craft:hardening-distributed-systems · lost-reply tests must refresh the mirror before the retry and run two callers at once; recovery keyed on stale state stops firing · PR review session
+2026-11-29 · engineering-craft:hardening-distributed-systems · refused attempts must not block proof of a lost write; test a refused attempt then a lost reply, sequentially · PR review of a team project
