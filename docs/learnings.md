@@ -71,3 +71,4 @@ Entries from real projects that were folded into skills, newest first. Format: `
 2026-11-29 · engineering-craft:hardening-distributed-systems · refused attempts must not block proof of a lost write; test a refused attempt then a lost reply, sequentially · PR review of a team project
 2026-11-29 · engineering-craft:hardening-distributed-systems · a durable trace proves only the operation that wrote it; confirm, restore the state, then fail the retry with the version moved · PR review of a team project
 2026-11-29 · workbench:committing-and-pushing · gh pr merge --author-email sets the squash author only for PRs the owner opened; bot PRs (dependabot) stay credited to the bot, and Vercel still deployed them · session (blog backlog merge)
+2026-12-01 · stack-web:adding-auth · tamper a base64url signature at its first character in tests; changing the end can decode to the same bytes and flake · PR review of a team project
