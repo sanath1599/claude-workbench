@@ -31,7 +31,9 @@ The owner wants modern, minimal, intentional UI. Slop is what appears when defau
    - Glass or blur effects only when the owner asked.
    - Toasts use `sileo`, bottom-right, mid-tone state colours.
    - Every list and form has explicit loading, empty and error states.
-   - Text is never truncated without a "show more".
+   - Text is never truncated without a "show more". Titles show their whole first sentence, never an ellipsis.
+   - Counts are pluralised ("1 task", "3 tasks"), never "1 tasks".
+   - A dark sidebar runs the full page height on long pages: put its colour on the grid column and make the nav inside it sticky, so a full-page view never shows it ending at the first screen.
    - Responsive on phone, iPad and desktop by design, not by shrinking.
    - Copy names things by what users understand, not by how the system is built. An action keeps one name through the flow (the button "Publish" yields the toast "Published"). Errors say what happened and how to fix it, and do not apologise. Empty screens invite the next action.
    - Charts follow `design-studio:styling-charts-and-data-displays`.

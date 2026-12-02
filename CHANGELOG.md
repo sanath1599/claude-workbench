@@ -32,3 +32,5 @@
 - 2026-11-29 · engineering-craft 0.3.2 → 0.3.3
 - 2026-11-29 · workbench 0.3.2 → 0.3.3
 - 2026-12-01 · stack-web 0.1.2 → 0.1.3 · tamper signatures at the first character in auth tests
+- 2026-12-02 · design-studio 0.2.1 → 0.2.2
+- 2026-12-02 · stack-python 0.2.9 → 0.2.10

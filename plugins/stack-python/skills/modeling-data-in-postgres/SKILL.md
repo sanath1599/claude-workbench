@@ -91,6 +91,7 @@ class Review(Base):
 - `uv run alembic revision --autogenerate -m "add review"`, then read the diff; autogenerate misses renames, server defaults and check constraints.
 - SQLAlchemy 2.1 is current; read https://docs.sqlalchemy.org/en/21/changelog/migration_21.html when upgrading from 2.0. SQLModel users follow the same Alembic flow.
 - Tests: transaction-per-test fixture against `TEST_DATABASE_URL`, or a fresh schema created by `alembic upgrade head` once per session.
+- An app that migrates as a least-privilege role inside a database it does not own: the admin creates its schema and grants once, and its migrations never run `CREATE SCHEMA IF NOT EXISTS`, because Postgres checks CREATE on the database before it checks that the schema exists. Run the tests as that role with the same grants file, so a missing privilege fails in CI, not on deploy.
 
 ## Prisma 7 (TypeScript projects)
 

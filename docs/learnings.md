@@ -72,3 +72,5 @@ Entries from real projects that were folded into skills, newest first. Format: `
 2026-11-29 · engineering-craft:hardening-distributed-systems · a durable trace proves only the operation that wrote it; confirm, restore the state, then fail the retry with the version moved · PR review of a team project
 2026-11-29 · workbench:committing-and-pushing · gh pr merge --author-email sets the squash author only for PRs the owner opened; bot PRs (dependabot) stay credited to the bot, and Vercel still deployed them · session (blog backlog merge)
 2026-12-01 · stack-web:adding-auth · tamper a base64url signature at its first character in tests; changing the end can decode to the same bytes and flake · PR review of a team project
+2026-12-02 · design-studio:designing-without-ai-slop · titles never end in an ellipsis, counts are pluralised, a dark sidebar runs the full page height · coordinator's mockup review (taskboard)
+2026-12-02 · stack-python:modeling-data-in-postgres · a least-privilege role's migrations must not run CREATE SCHEMA IF NOT EXISTS (needs CREATE on the database); test as that role with the production grants · session (taskboard)
