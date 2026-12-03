@@ -51,6 +51,7 @@ UI is not done until it has been seen in a browser at four widths with a clean c
 | Focus | visible, logical order |
 | Maps and canvas | fresh `--user-data-dir`, `--disable-gpu` in headless Chrome |
 | Background tabs | do not paint until screenshotted; screenshot before reading state |
+| Folder drag and drop | a CDP session's `Input.dispatchDragEvent` (`dragEnter`, `dragOver`, `drop`) with `data: {items: [], files: ["/abs/folder"], dragOperationsMask: 1}` is a real directory drop: `webkitGetAsEntry` and `readEntries` walk it, also under mobile emulation. Put over 100 files in one folder to exercise the `readEntries` loop |
 
 ## Rationalizations
 

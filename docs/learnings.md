@@ -74,3 +74,5 @@ Entries from real projects that were folded into skills, newest first. Format: `
 2026-12-01 · stack-web:adding-auth · tamper a base64url signature at its first character in tests; changing the end can decode to the same bytes and flake · PR review of a team project
 2026-12-02 · design-studio:designing-without-ai-slop · titles never end in an ellipsis, counts are pluralised, a dark sidebar runs the full page height · coordinator's mockup review (taskboard)
 2026-12-02 · stack-python:modeling-data-in-postgres · a least-privilege role's migrations must not run CREATE SCHEMA IF NOT EXISTS (needs CREATE on the database); test as that role with the production grants · session (taskboard)
+2026-12-03 · ops-and-sre:deploying-to-a-vps · Caddy logs request URIs and header values on proxy aborts and errors without any log directive; move path tokens into Authorization via rewrite, add handle_errors · session (trojan-handover, verified with a throwaway Caddy 2.11.9)
+2026-12-03 · design-studio:verifying-ui-in-browser · CDP Input.dispatchDragEvent with files: [folder path] performs a real folder drop for testing webkitGetAsEntry · session (trojan-handover)
