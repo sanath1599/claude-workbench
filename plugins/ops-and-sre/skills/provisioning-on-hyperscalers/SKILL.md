@@ -85,6 +85,6 @@ When `cicd` is `none`, write `scripts/deploy-<env>.sh`: `set -euo pipefail`; tak
 
 ## Versions
 - terraform 1.17.1 (verified 2026-11-05, https://github.com/hashicorp/terraform/releases)
-- aztfexport 0.20.0 (verified 2026-11-05, https://github.com/Azure/aztfexport/releases)
+- aztfexport 0.21.0 (verified 2026-12-07, https://github.com/Azure/aztfexport/releases). 0.21.0 replaced `--include-role-assignment` with `--include-extension`; update scripts that pass the old flag.
 
-Read the current docs before relying on a flag: https://learn.microsoft.com/azure/developer/terraform/azure-export-for-terraform/ , https://developer.hashicorp.com/terraform/language/import/generating-configuration , https://cloud.google.com/sdk/gcloud/reference/beta/resource-config/bulk-export . Bulk export is a beta command and covers only some resource types. AWS App Runner no longer accepts new customers (verified 2026-11-05, https://docs.aws.amazon.com/apprunner/latest/dg/what-is-apprunner.html); use ECS.
+Read the current docs before relying on a flag: https://learn.microsoft.com/azure/developer/terraform/azure-export-for-terraform/export-terraform-overview , https://developer.hashicorp.com/terraform/language/import/generating-configuration , https://cloud.google.com/sdk/gcloud/reference/beta/resource-config/bulk-export . Bulk export is a beta command and covers only some resource types. AWS App Runner no longer accepts new customers (verified 2026-11-05, https://docs.aws.amazon.com/apprunner/latest/dg/what-is-apprunner.html); use ECS.
