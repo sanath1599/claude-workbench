@@ -46,6 +46,8 @@ Confirm the work is green, confirm the base, then take the integration path the 
 
    Never merge when checks are red. Never force-push the base. If the base moved, rebase or merge it in and rerun the checks.
 
+   Before merging, trial-merge every other open PR that touches the same files (`git merge --no-commit` on a scratch worktree of base plus this branch). If one will conflict once this lands, choose the order so the conflict falls on the author best able to resolve it. Hold a ready PR behind the other with a one-time wait on that PR's merge and a deadline fallback, rather than leave a conflict for someone who cannot resolve one.
+
    **Done when:** the chosen path is complete, with the PR URL or the merge commit as evidence.
 
 5. **Check after merge.** Pull the base, rerun the tests on it, and confirm the CI run on the base is green. If auto-deploy is wired to the base branch, name that in the report; the production go is a separate decision (workbench:shipping-to-production).
@@ -78,6 +80,7 @@ Confirm the work is green, confirm the base, then take the integration path the 
 | "The base is obviously main" | Confirm; forks of forks exist. |
 | "Leave the worktree, the owner may want it" | Remove the ones you made once merged; list the others. |
 | "Merge now, check CI later" | Wait for the run, then merge. |
+| "The other PR can merge main afterwards" | Check who will resolve that conflict first; change the merge order if they cannot. |
 
 ## Verification
 
