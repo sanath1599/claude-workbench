@@ -27,7 +27,7 @@ const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirect
 test("plugin.json is complete", () => {
   const p = JSON.parse(readFileSync(join(root, ".claude-plugin/plugin.json"), "utf8"));
   assert.equal(p.name, "workflow");
-  assert.equal(p.version, "0.1.0");
+  assert.equal(p.version, "0.1.1");
   assert.equal(p.license, "PolyForm-Noncommercial-1.0.0");
   assert.equal(p.repository, "https://github.com/sanath1599/claude-workbench");
   assert.equal(p.author.name, "Claude Code / Codex Starter Pack contributors");
