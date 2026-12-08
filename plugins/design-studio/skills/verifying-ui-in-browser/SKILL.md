@@ -33,6 +33,7 @@ UI is not done until it has been seen in a browser at four widths with a clean c
    - phone and iPad layouts are designed, not merely squeezed.
 4. **Check the console.** Zero errors and zero failed network requests. Warnings about missing keys or hydration count as errors.
 5. **Check contrast and focus.** Body text needs 4.5:1 contrast against its background, large text 3:1, in light mode first and dark mode if offered. Tab through the page: focus is visible and moves in reading order; dialogs trap and restore focus; combobox opens with the keyboard.
+   - **A panel or dialog that holds an iframe:** once the user clicks inside the frame, key presses go to the frame's own document and never reach the parent's listeners, so Escape-to-close stops working. Click inside the frame, press Escape, then close the panel with a visible control outside the frame, at every width. Check that the open panel does not cover that control. jsdom tests cannot show either problem.
 6. **Interact once.** Click the main flow, open a dropdown and a toast. A toast appears bottom-right with a sentence-case title.
    For a generated page (an offline deck or artifact rather than your own dev server), also follow `references/offline-artifacts.md`.
 7. **Fix and repeat** from step 2 until clean. Report the screenshot paths and the summary line.
@@ -51,6 +52,7 @@ UI is not done until it has been seen in a browser at four widths with a clean c
 | Focus | visible, logical order |
 | Maps and canvas | fresh `--user-data-dir`, `--disable-gpu` in headless Chrome |
 | Background tabs | do not paint until screenshotted; screenshot before reading state |
+| Panels holding an iframe | after a click inside the frame, a visible close control outside it still closes the panel (Escape cannot) |
 | Folder drag and drop | a CDP session's `Input.dispatchDragEvent` (`dragEnter`, `dragOver`, `drop`) with `data: {items: [], files: ["/abs/folder"], dragOperationsMask: 1}` is a real directory drop: `webkitGetAsEntry` and `readEntries` walk it, also under mobile emulation. Put over 100 files in one folder to exercise the `readEntries` loop |
 
 ## Rationalizations
