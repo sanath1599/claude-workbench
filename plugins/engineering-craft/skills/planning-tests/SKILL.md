@@ -89,7 +89,7 @@ def test_real_model_returns_valid_judgement(): ...
 
 ### 6. Check the tests themselves
 
-For critical logic, remove or break the code under test and confirm a test fails (a manual mutation, or a mutation-testing tool). A test that passes with the logic deleted is decoration. Where the owner asks for TDD, write the test first and show it red. Where the owner says no tests are needed (for example a purely visual tweak), do not add any and verify by screenshot instead.
+For critical logic, remove or break the code under test and confirm a test fails (a manual mutation, or a mutation-testing tool). A test that passes with the logic deleted is decoration. Write expected values as literals (`'Both are overdue'`), never by calling the code under test (`p1Hint(n, 2)`): such a test can never fail, so wording mutants survive. Give each branch an input that reaches it. When mutating a worktree whose fix is applied but not committed, restore each file from its saved text, not with `git checkout`, which also wipes the fix. Where the owner asks for TDD, write the test first and show it red. Where the owner says no tests are needed (for example a purely visual tweak), do not add any and verify by screenshot instead.
 
 **Done when:** each critical test was seen to fail without its logic.
 
@@ -112,6 +112,7 @@ For critical logic, remove or break the code under test and confirm a test fails
 | "A short sleep is fine" | It is a flaky test on a slower machine. Wait on a condition. |
 | "SQLite is close enough" | Constraints, JSONB, locks and types differ, and SQLite ignores `VARCHAR(n)` lengths, so an over-long key passes the tests and fails in production. Use real Postgres, or assert such lengths in a unit test. |
 | "Just one real LLM call in CI" | Costs money, flakes, and leaks data. Opt-in only. |
+| "The expected text changes often, so I'll build it with the same helper" | Then the test checks the helper against itself and cannot fail. Pin the literal string and update it on purpose. |
 
 ## Verification
 

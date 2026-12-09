@@ -38,3 +38,4 @@
 - 2026-12-03 · design-studio 0.2.2 → 0.2.3
 - 2026-12-08 · design-studio 0.2.3 → 0.2.4
 - 2026-12-08 · workflow 0.1.0 → 0.1.1
+- 2026-12-09 · engineering-craft 0.3.3 → 0.3.4
