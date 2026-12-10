@@ -3,7 +3,7 @@ name: mulmoterminal-help
 description: Help desk for questions about MulmoTerminal itself — what it can do, how a feature or a part of the screen works, how to set something up, what is new in this version or in the latest one. Answers from the shipped guide, changelog, source and the running server, never from memory, and names where each fact was checked. Use when the user asks anything about MulmoTerminal that is not "it is broken" (that is mulmoterminal-bug-report) and not "change this setting for me" (that is mulmoterminal-config). Works in whatever language the user writes in.
 ---
 
-<!-- Vendored from mulmoterminal 12.0.1 (MIT, https://github.com/receptron/mulmoterminal). Refresh with node scripts/sync-vendored.mjs. -->
+<!-- Vendored from mulmoterminal 15.26.1 (MIT, https://github.com/receptron/mulmoterminal). Refresh with node scripts/sync-vendored.mjs. -->
 
 # MulmoTerminal — ask anything about it
 
@@ -71,7 +71,7 @@ grep -H "^description:" "$GUIDE"/*.md
 
 | The user asks | Read |
 | --- | --- |
-| What can it do? Is there a feature for X? | `feature-list.md` — every capability, one line, with the release it arrived in as `(vX.Y.Z)`; `features.md` — the reference tables by area; `README.md` at `files.readme` |
+| What can it do? Is there a feature for X? | `feature-list.md` — what it can do today, briefly, grouped by area; `features.md` — the reference tables by area; `README.md` at `files.readme` |
 | How do I use X? What is this part of the screen? | The page for the area (table below), then `features.md`. Screenshots are on the published site, not in the package: link `urls.guide` + `<lang>/<page>.html` |
 | How do I set up X? Which key? What does it accept? | `config.md`, `header-reference.md`; the owning skill's `SKILL.md` under `files.skillsDir` (it documents the keys it writes); then the schema in `files.serverDir/config/`. The sanitized live config: `GET /api/config` |
 | What is new? What changed? | The next section |
@@ -119,7 +119,7 @@ symptoms to config keys and source files.
    Then say plainly: what the user has, what the newer one adds, and the update command from
    `notice`. If it cannot be fetched, say that rather than guessing.
 4. **"Since version X"**: the release pages between X and the running version are
-   `ls "$GUIDE"/v*.md`, and `feature-list.md` marks each capability with the release it arrived in.
+   `ls "$GUIDE"/v*.md`, and `docs/ChangeLog.md` says which release brought each change.
 
 Introduce a new feature the way its page does — where to click, what appears — and point at the
 page for the procedure rather than retyping it.
@@ -127,9 +127,9 @@ page for the procedure rather than retyping it.
 ## When the docs are silent
 
 Read the implementation and say that you did: "the guide does not cover this; `<file>` does `<x>`".
-`files.serverDir` (Express backend, the PTY sessions, config schema and skills) and `files.commonDir`
+`files.serverDir` (Express backend, the PTY sessions, config schema) and `files.commonDir`
 (what the server and the UI share: config shapes, action names, bundled skill names) ship in every
-install. The Vue UI's source is `files.srcDir`, present only on a git install. Search by the word the
+install: TypeScript in a git checkout, compiled JavaScript with the comments kept on an npm install. The Vue UI's source is `files.srcDir`, present only on a git install. Search by the word the
 UI shows — the five locale bundles under `src/i18n/` map every visible string to its key.
 
 A config key is real only if the schema under `files.serverDir/config/` accepts it or `GET /api/config`
