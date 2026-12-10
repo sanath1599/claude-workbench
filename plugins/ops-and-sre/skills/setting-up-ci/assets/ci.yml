@@ -4,17 +4,19 @@
 # project's productionDeploys setting in .claude/workbench.json.
 name: ci
 
+# Pull requests only (owner's rule, 2026-12-10): private repos pay for Actions minutes, and a push run on
+# main repeats the PR run. Start a run by hand with `gh workflow run ci.yml --ref main`.
 on:
   pull_request:
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 env:
   # Fixed port so DATABASE_URL in tests and in .env.example agree. Local Docker uses the same port.
@@ -24,6 +26,7 @@ env:
 
 jobs:
   secret-scan:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -37,6 +40,7 @@ jobs:
           GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
 
   workflow-lint:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -48,6 +52,7 @@ jobs:
           ./actionlint -color
 
   web:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -105,6 +110,7 @@ jobs:
           retention-days: 7
 
   python:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:

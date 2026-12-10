@@ -22,8 +22,12 @@ CI proves a change is safe to merge. It does not ship. A green run on a pull req
 
 1. **Read the repo.** Find the package manager and lockfile, scripts in `package.json` (`typecheck`, `lint`, `test`), the Python directory and `uv.lock`, whether a Prisma schema or Alembic config exists, whether Playwright is configured, and `.claude/workbench.json`. Run each check locally first so the workflow only automates commands that already pass. **Done when:** you can list the exact command for every job.
 2. **Copy `assets/ci.yml`** to `.github/workflows/ci.yml` and delete jobs the repo does not need. Keep its structure:
-   - Triggers `pull_request` and `push` to `main`; `permissions: contents: read` at the top, widened per job only when needed.
-   - A `concurrency` group per ref that cancels superseded runs on branches but never on `main`.
+   - Triggers: `pull_request` (types `opened`, `synchronize`, `reopened`, `ready_for_review`) and `workflow_dispatch`, with no `push` trigger. On a private repo every minute is billed, and a push run on `main` repeats the run its PR already had ("try to have ci only on the prs maybe not for every push", owner, 2026-12-10). A public repo may keep `push` to `main`.
+   - Every job carries `if: github.event_name != 'pull_request' || !github.event.pull_request.draft`, so drafts cost nothing and marking the PR ready runs CI.
+   - `permissions: contents: read` at the top, widened per job only when needed.
+   - A `concurrency` group keyed on `github.event.pull_request.number || github.ref` with `cancel-in-progress: true`, so a newer push cancels the older run.
+   - No `paths-ignore` for `*.md` or `docs/` when any test reads a README, guide or report file. Grep the tests first; a skipped docs PR can break a test that pins doc text.
+   - Since `main` gets no run of its own, two green PRs can still break it together. Trial-merge open PRs that touch the same files, and after such merges run `gh workflow run ci.yml --ref main`.
    - `timeout-minutes` on every job.
    - Node job: `npm ci`, `prisma generate`, typecheck, lint, `vitest run`, Playwright. Python job: `uv sync --locked`, ruff, `pytest`.
    - Cache through the setup actions (`cache: npm`, `enable-cache: true` keyed on `uv.lock`) and cache the Playwright browsers on the lockfile hash.
@@ -42,7 +46,8 @@ CI proves a change is safe to merge. It does not ship. A green run on a pull req
 |---|---|
 | Action refs | full SHA plus `# vX.Y.Z` comment |
 | Token | `contents: read` default |
-| Concurrency | cancel on branches, never on `main` |
+| Triggers | `pull_request` + `workflow_dispatch`, no `push` on private repos; jobs skip drafts |
+| Concurrency | keyed on the PR number, `cancel-in-progress: true` |
 | DB | service container, fixed port, `migrate deploy` |
 | Providers | mocked by default |
 | Deploy | none in CI unless `productionDeploys` allows it elsewhere |
@@ -57,11 +62,13 @@ CI proves a change is safe to merge. It does not ship. A green run on a pull req
 | "`db push` is faster in CI" | It hides drift. Use `migrate deploy`. |
 | "Skip the secret scan on a private repo" | Private repos leak too. Keep it. |
 | "Call the real LLM once to be sure" | Put it in an opt-in job, not the default path. |
+| "Run on every push so `main` stays checked" | On a private repo that bills twice for the same commit. Run on PRs, and start a run on `main` by hand after risky merges. |
 
 ## Verification
 
 - [ ] `actionlint` clean; every third-party `uses:` pinned to a SHA
-- [ ] Concurrency group, timeouts and least-privilege permissions present
+- [ ] PR-only triggers with `workflow_dispatch`, draft skip on every job, and a concurrency group that cancels superseded runs
+- [ ] Timeouts and least-privilege permissions present
 - [ ] Migrations applied with the production command
 - [ ] No deploy job, or the project explicitly opted in
 - [ ] Latest run URL and per-job results reported

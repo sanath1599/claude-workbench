@@ -23,6 +23,7 @@ The owner reads fast and acts on what they read. Lead with the outcome. Give evi
    | The owner asks for a TLDR | 3 bullets |
    | A report, handoff, explainer or demo to share | one self-contained HTML file (or a claude.ai Artifact), printable, rather than Markdown or PDF |
    | An executive or other non-technical reader | plain words, acronyms spelled out, outcomes and numbers first, no implementation detail |
+   | An email asking an executive to decide or approve | very brief and focused ("keep it very brief and focused", owner, 2026-12-10): the problem in one or two lines, the fix and what it costs, how it won't recur, then the one ask with a date |
    | A Word, Excel, PowerPoint or PDF file | `docs-and-data:producing-word-documents`, `producing-spreadsheets`, `producing-slide-decks` or `working-with-pdfs`; the final PDF of a Word document is exported from Word |
    | A client-facing document | confident and positive, with no hedging or self-doubt; every claim still true and checkable |
 
