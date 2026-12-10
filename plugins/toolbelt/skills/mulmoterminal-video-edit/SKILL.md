@@ -3,7 +3,7 @@ name: mulmoterminal-video-edit
 description: Edit a video by talking about it — cut out a part, join clips, change the speed, even out or replace the sound, make it vertical — and add subtitles made from what is said in it, or captions and titles placed on screen (telops). Uses ffmpeg in the terminal and whisper.cpp for the speech, writes a new file beside the original, and opens the result in the pane on the right of the terminal (showInPane). Use when the user asks to trim, cut, join, speed up, resize, subtitle, caption, translate the subtitles of, or put text on a video. The user writes no commands. Works in whatever language the user writes in.
 ---
 
-<!-- Vendored from mulmoterminal 12.0.1 (MIT, https://github.com/receptron/mulmoterminal). Refresh with node scripts/sync-vendored.mjs. -->
+<!-- Vendored from mulmoterminal 15.26.1 (MIT, https://github.com/receptron/mulmoterminal). Refresh with node scripts/sync-vendored.mjs. -->
 
 # Edit a video
 
@@ -38,8 +38,11 @@ unless they ask.
 
   (`ggml-small.bin` the same way.) Then `$model` is the file you downloaded.
 
-- `showInPane`, to open the result beside the terminal. In a project directory it exists only when
-  **Canvas** was switched on before the session started. Without it, give the user the file's path.
+- `showInPane`, to open the result beside the terminal. In a project directory a Claude or Codex cell
+  always has it; another agent has it only when **Canvas** was switched on before the session started.
+  Without it, give the user the file's path.
+- `editVideo`, to show the user the edit before you render it (section 2). It comes with **Canvas**
+  too; without it, describe the plan in words instead.
 
 The speech is transcribed on this machine. Never send the video or its sound anywhere.
 
@@ -72,7 +75,74 @@ ffprobe -v error -show_entries format=duration,size:stream=index,codec_type,code
 Tell the user its length, picture size, frame rate, and whether it has sound. Times in what they
 ask for ("from the 12th second", "the last minute") are measured against this.
 
-## 2. Cutting, joining and the rest
+## 2. Show the plan before you render
+
+Before rendering anything that cuts, joins, changes the speed of or puts text on the video, show
+the user what you are about to make with `editVideo`. It takes the whole plan in one call:
+
+- `videoPath`: the original video, as an absolute path.
+- `clips`: the parts kept, in the order they play. Each is `{start, end}` in seconds of the
+  original, plus `speed` when it plays faster or slower (0.25 to 4). Keeping the whole video is one
+  clip from 0 to its length.
+- `texts`: the subtitles and titles, each `{text, start, end, position}`. Their times are on the
+  **edited** video — after the cuts and speed changes — and `position` is `top`, `middle` or
+  `bottom`.
+
+For a talk or an interview, let editVideo find the cuts for you:
+
+- `autoCut: true` cuts the silences and too-quiet parts, and with `transcriptPath` the filler words
+  too ("えー", "あのー"). It replaces `clips`; the message says how much it kept.
+- `transcriptPath` is the video's transcript, `<name>.transcript.json`. The card lists what is said
+  beside the video and marks what the edit cuts. When there is none, editVideo's instructions give
+  the exact command that writes it beside the video (this machine's whisper.cpp; `--language en` for
+  English). Run it in the terminal, then call editVideo again with its path.
+
+The card can also do this without you. A video opened on its own (**Open in editVideo**, or a call
+with only `videoPath`) is transcribed and cut by MulmoTerminal itself, in the background, and the
+user corrects the result on the card: a line's cut can be undone or a line cut, and a line's text
+fixed, which is written back into the transcript. The card's **Transcribe and cut** and auto-cut
+buttons run the same job. So when the card already shows the edit the user wants, do not transcribe
+again: ask them to press **Send this edit to the agent**, and render what arrives.
+
+The Canvas plays the plan from the original: what is cut is skipped, each part plays at its speed,
+and the text appears over the picture at its times. Nothing is written. Ask the user to play it and
+say what to change, or change it on the card themselves — the parts (trim an end, split at the play
+head, move a part earlier or later, delete one) and the text (change the words, retime its start and
+end, move it to the play head, place it top, middle or bottom, add one at the play head, delete one)
+— and send it back. Call again with the whole plan after each change you make, and render only once
+they agree.
+
+**When the user sends you back an edit from the card**, it is the whole plan as they want it, text
+included. Render exactly that — those parts, in that order, at those speeds, and that text, in those
+words, at those times and places — without tidying it up. A text that starts at or after the end of
+the edited video (left there when a part was cut) is never seen: the card marks it, and you render it
+as it is; mention it to the user rather than moving it yourself.
+
+**Rendering a plan**, in the working directory:
+
+1. Cut each clip, in order, applying its speed (leave the filters out at speed 1, and leave
+   `-filter:a` out for a video with no sound):
+
+   ```sh
+   ffmpeg -ss 12 -to 40 -i /path/to/talk.mp4 -filter:v "setpts=PTS/1.5" -filter:a "atempo=1.5" "${ENC[@]}" "$work/clip1.mp4"
+   ```
+
+   `atempo` takes 0.5 to 2, so chain it outside that: 0.25 is `atempo=0.5,atempo=0.5`, 4 is
+   `atempo=2,atempo=2`.
+
+2. Join the clips in their order, as in section 3 (`printf "file '%s'\n" clip1.mp4 clip2.mp4 …`).
+3. Write the texts as an ASS file (section 6), one `Dialogue` per text at its own start and end —
+   they are already on the edited video's time, so they need no converting — with `Alignment` 8
+   for `top`, 5 for `middle` and 2 for `bottom`, and draw it onto the joined video. Name the
+   result after the original: `talk-edit.mp4`.
+
+   Escape each text before it goes into a `Dialogue`, or libass reads parts of it as commands and
+   the video shows something other than the card did (`{\pos(0,0)}Hi` moves the whole line into
+   the corner): put a backslash before `{` and `}`, put U+2060 (word joiner) straight after a backslash
+   that is followed by `N`, `n` or `h`, and write a line break as `\N`. Do not double other
+   backslashes: libass draws `\\` as two.
+
+## 3. Cutting, joining and the rest
 
 **A part** (accurate to the frame, by re-encoding):
 
@@ -122,7 +192,7 @@ Ask before cropping: it cuts off the sides.
 
 **A still from the video**: `ffmpeg -ss 00:00:05 -i talk.mp4 -frames:v 1 talk-0005.png`.
 
-## 3. Subtitles from what is said
+## 4. Subtitles from what is said
 
 1. Take the sound out as whisper wants it:
 
@@ -152,7 +222,7 @@ Ask before cropping: it cuts off the sides.
    open it with `showInPane`, so the user can read it and fix a word themselves before you put it on
    the picture.
 
-## 4. Putting the subtitles on the video
+## 5. Putting the subtitles on the video
 
 **Drawn onto the picture** (burned in) — they show everywhere, the pane included, and cannot be
 switched off. Run from the folder holding both files, so the filter argument needs no quoting:
@@ -174,7 +244,7 @@ does not show such a track), so say that, and show the `.srt` beside it instead:
 ffmpeg -i talk.mp4 -i talk.srt -map 0 -map 1 -c copy -c:s mov_text -metadata:s:s:0 language=jpn talk-subtitled.mp4
 ```
 
-## 5. Captions and titles on screen (telops)
+## 6. Captions and titles on screen (telops)
 
 For text that is placed, styled and timed — a title at the start, a name under a speaker, a
 highlighted word — write an ASS file. Set `PlayResX` / `PlayResY` to the video's own size, so
@@ -219,7 +289,7 @@ it again.
 Make a short sample with `-t` around the first telop and show it before rendering the whole video:
 font, size and position are what the user will want to change.
 
-## 6. Show it and say where everything is
+## 7. Show it and say where everything is
 
 Open the result with `showInPane` (a path relative to your working directory). Then tell the user:
 
