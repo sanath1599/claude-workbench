@@ -51,6 +51,7 @@ Postgres is the system of record. Local runs in a per-project container on a uni
 - JSONB for genuinely schemaless blobs (model messages, provider payloads); promote fields you filter on to columns. Validate JSONB with Pydantic at the edge.
 - Multi-tenant: `tenant_id` on every row, composite indexes starting with it; consider row-level security if several services share the database.
 - Audit trail for people-affecting decisions (who changed what, when).
+- To prove a row-capture or audit trigger writes on a live database without leaving anything, run a no-op `UPDATE t SET col = col WHERE id = ...` inside `BEGIN; SET LOCAL lock_timeout = '2s'; ... ROLLBACK;` and read the log table inside the same transaction. Only a sequence value is used up. Print each probe value on its own line: `pg_stat_get_backend_subxact(pg_backend_pid())` reads null for your own session, and concatenating it nulls the whole line, which looks like "no row" (measure subtransactions from a second connection).
 - Store LLM and agent artifacts (prompts, outputs, usage) with a model name and a version column so results can be explained later.
 
 ## Expand and contract
