@@ -93,6 +93,7 @@ class Review(Base):
 - SQLAlchemy 2.1 is current; read https://docs.sqlalchemy.org/en/21/changelog/migration_21.html when upgrading from 2.0. SQLModel users follow the same Alembic flow.
 - Tests: transaction-per-test fixture against `TEST_DATABASE_URL`, or a fresh schema created by `alembic upgrade head` once per session.
 - An app that migrates as a least-privilege role inside a database it does not own: the admin creates its schema and grants once, and its migrations never run `CREATE SCHEMA IF NOT EXISTS`, because Postgres checks CREATE on the database before it checks that the schema exists. Run the tests as that role with the same grants file, so a missing privilege fails in CI, not on deploy.
+- Install code that creates roles as a non-superuser owner with CREATEROLE: since Postgres 16 the creator is made a member of every role it creates (admin option, no inherit or set by default), so any step that lists a group's members from `pg_auth_members` to grant or revoke also finds the owner. A `REVOKE ALL ON SCHEMA ... FROM <members>` then strips the owner's own rights, and the next grant fails with "relation does not exist". Leave the owner out of those lists, and run the install in a test as a non-superuser CREATEROLE owner, not only as a superuser.
 
 ## Prisma 7 (TypeScript projects)
 

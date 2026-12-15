@@ -44,3 +44,5 @@
 - 2026-12-11 · stack-python 0.2.10 → 0.2.11
 - 2026-12-15 · engineering-craft 0.3.4 → 0.3.5
 - 2026-12-15 · engineering-craft 0.3.5 → 0.3.6
+- 2026-12-15 · stack-python 0.2.11 → 0.2.12
+- 2026-12-15 · engineering-craft 0.3.6 → 0.3.7
