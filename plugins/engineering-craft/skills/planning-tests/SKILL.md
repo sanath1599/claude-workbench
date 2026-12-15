@@ -59,7 +59,7 @@ async def wait_for(predicate, timeout=5.0, interval=0.05):
 
 In Playwright use web-first assertions (`await expect(locator).toBeVisible()`), not `waitForTimeout`. Inject clocks for code that depends on time (`now` as a parameter, fake timers), and seed randomness.
 
-When a step can land on one of two screens, filter each alternative to visible before combining them: `a.filter({ visible: true }).or(b.filter({ visible: true })).first()`. `.first()` takes the first DOM match, and stack navigators (Expo Router, React Navigation on web, many SPA routers) keep earlier screens mounted but hidden under a pushed one, so an unfiltered `.or().first()` can wait forever on a hidden element while the other screen is on show. Use `.filter({ visible: true }).count()` for presence checks for the same reason.
+When a step can land on one of two screens, filter each alternative to visible before combining them: `a.filter({ visible: true }).or(b.filter({ visible: true })).first()`. `.first()` takes the first DOM match, and stack navigators (Expo Router, React Navigation on web, many SPA routers) keep earlier screens mounted but hidden under a pushed one, so an unfiltered `.or().first()` can wait forever on a hidden element while the other screen is on show. Use `.filter({ visible: true }).count()` for presence checks for the same reason. The trap comes from `getByText` and CSS locators, which match hidden elements; `getByRole` skips them by default (Expo Router on web hides the covered screen with `display: none`).
 
 **Done when:** no `sleep` remains in tests without a comment explaining it.
 
