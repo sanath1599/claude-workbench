@@ -55,6 +55,8 @@ A voice agent is a latency-bound pipeline (speech in, text model, speech out). K
    Privacy and SDK notes verified on 1.8.x: pass `record=False` to `session.start` so the vendor does not capture audio, transcripts or traces, and `text_input=False` to keep a voice-only product voice-only. The LLM plugin's default read timeout is 5 s, so raise it where answers are long. A tool cannot await the speech it triggered: run the finish sequence as a separate task.
    This mirrors the owner's working agent on livekit-agents 1.8.x; the `turn_handling` keys are version-specific, so confirm them in the docs.
    **Done when:** a local `dev` run connects and answers one scripted turn.
+
+   **Price the speech path before launch, and before recommending a paid plan.** Read the current pricing pages; a plan's monthly fee can include little usage, and a free tier can bar commercial use (dated figures under Versions). On LiveKit's free plan, STT and TTS answer 429 once the Inference credit is spent, so the bot goes silent. The vendor's own plugin with the vendor's key bypasses Inference and may be far cheaper.
 5. **Budget latency.** Target under about 1 second from end of speech to first audio. Spend it deliberately: endpointing delay (0.3 to 0.6 s), LLM time to first token (small prompt, low reasoning effort, short answers), TTS first byte. Measure with the SDK's metrics events, not by feel. Keep prompts short; push static facts into the system prompt once, not per turn. Preemptive generation helps but is discarded when you edit context in `on_user_turn_completed`; disable it if you inject per-turn directives.
    **Done when:** you have logged p50 and p95 per stage for a scripted session.
 6. **Turn-taking and barge-in.** Enable interruption so the user can cut in; use VAD plus the turn-detector so pauses do not end turns; set `user_away_timeout` to detect silence; handle `StopResponse` when your controller decides the agent should stay quiet. Keep spoken replies short (one question at a time, no lists).
@@ -120,3 +122,5 @@ The backend receives LiveKit webhooks (`room_finished`, `participant_left`) on a
 - livekit-agents 1.8.10 (verified 2026-11-05, https://pypi.org/project/livekit-agents/)
 - Owner agent pins `livekit-agents[openai,silero,turn-detector]~=1.8.10`, Python >=3.11,<3.14 (verified 2026-11-05, owner project pyproject)
 - Docs: https://docs.livekit.io/agents/ (not re-read in this authoring pass; check before use)
+- LiveKit Cloud pricing (read 2026-12-19, https://livekit.com/pricing): Build USD 0 with USD 2.50 of Inference credit; Ship USD 50 a month with USD 5 of credit, then billed by use
+- Cartesia pricing (read 2026-12-19, https://cartesia.ai/pricing): Free 20K credits a month (about 27 minutes of speech), no commercial use; Pro USD 5 a month for 100K credits
