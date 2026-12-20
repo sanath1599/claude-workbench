@@ -32,7 +32,7 @@ New frontends are TypeScript + Vite + TanStack (Router, Query, Form, Table), wit
 6. **Search params are state.** Put filters, sort, page and tab in the URL with `validateSearch`. Zod v4 schemas work directly (Standard Schema); Zod v3 needs `@tanstack/zod-adapter`. Use `.catch()` for a silent fallback on bad input and `.default()` when you want the error component.
 7. **Forms and tables.** TanStack Form with a Zod validator on the field or form; TanStack Table v9 for any grid, with column definitions outside the component. Every list needs loading, empty and error states. No text is cut off without a "show more"; the layout works on phone, iPad and desktop.
 8. **Toasts, icons, tokens.** Mount one sileo `<Toaster>` in `__root.tsx`; call `sileo.success/error/promise` from handlers. Icons come from `lucide-react`; no emojis in the UI. Keep colours, radii, spacing and fonts as CSS variables in one `src/styles/tokens.css`, with a light default and a dark override. Snippets in `references/setup.md`.
-9. **Env.** Only `VITE_`-prefixed variables reach the browser, and they are public. Never put a secret behind `VITE_`. Commit `.env.example`, never `.env`.
+9. **Env.** Never start the dev server with `--host` or `server.host` on vite older than 8.3.7 (GHSA-p4f5-76q4-ffq7, remote code execution). Only `VITE_`-prefixed variables reach the browser, and they are public. Never put a secret behind `VITE_`. Commit `.env.example`, never `.env`.
 10. **Devtools.** Router and Query devtools in the root route; they strip themselves from production builds.
 11. **Test.** Vitest (with Testing Library) for components and pure logic; Playwright for flows against a mocked API. Tests never call real LLM, email or voice providers.
     **Done when:** `npm run build`, `npx vitest run` and `npx playwright test` pass, and a browser check of the main route at phone width shows no horizontal scroll.
@@ -71,5 +71,6 @@ New frontends are TypeScript + Vite + TanStack (Router, Query, Form, Table), wit
 - @tanstack/react-start 1.169.4, stable, needs vite 8 or newer (verified 2026-11-05, https://tanstack.com/start/latest/docs/framework/react/overview)
 - @tanstack/react-form 1.33.5 (verified 2026-11-05, https://www.npmjs.com/package/@tanstack/react-form)
 - @tanstack/react-table 9.3.1 (verified 2026-11-05, https://www.npmjs.com/package/@tanstack/react-table)
-- vite 8.3.6, typescript 7.0.2, zod 4.6.7 (verified 2026-11-05, https://registry.npmjs.org)
+- vite 8.3.7 or newer (recommended; verified 2026-12-20, https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7). 8.3.0 to 8.3.6 has GHSA-p4f5-76q4-ffq7 (critical): a dev server exposed with `--host` or `server.host` allows remote code execution. Fixed in 8.3.7, 8.2.5, 8.1.7, 7.3.8 and 6.4.6. Until upgraded, keep the dev server on localhost.
+- typescript 7.0.2, zod 4.6.7 (verified 2026-11-05, https://registry.npmjs.org)
 - sileo 0.1.6, lucide-react 1.69.0 (verified 2026-11-05, https://registry.npmjs.org)
