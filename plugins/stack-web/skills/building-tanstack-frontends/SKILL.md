@@ -71,5 +71,6 @@ New frontends are TypeScript + Vite + TanStack (Router, Query, Form, Table), wit
 - @tanstack/react-start 1.169.4, stable, needs vite 8 or newer (verified 2026-11-05, https://tanstack.com/start/latest/docs/framework/react/overview)
 - @tanstack/react-form 1.33.5 (verified 2026-11-05, https://www.npmjs.com/package/@tanstack/react-form)
 - @tanstack/react-table 9.3.1 (verified 2026-11-05, https://www.npmjs.com/package/@tanstack/react-table)
-- vite 8.3.6, typescript 7.0.2, zod 4.6.7 (verified 2026-11-05, https://registry.npmjs.org)
+- vite 8.4.5 (recommended), typescript 7.0.2, zod 4.6.7 (verified 2026-12-22, https://registry.npmjs.org)
+- vite security: GHSA-p4f5-76q4-ffq7 (critical, remote code execution through a network-exposed dev server, only when `--host` or `server.host` is set) is fixed in 8.3.7, 8.2.5, 8.1.7, 7.3.8 and 6.4.6. Use 8.3.7 or later, and keep the dev server off the network unless needed (verified 2026-12-22, https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7)
 - sileo 0.1.6, lucide-react 1.69.0 (verified 2026-11-05, https://registry.npmjs.org)

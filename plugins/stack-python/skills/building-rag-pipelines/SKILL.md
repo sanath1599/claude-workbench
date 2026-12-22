@@ -187,6 +187,7 @@ Scripts (stdlib only): `python3 scripts/chunk.py FILE --max-chars 1200 --overlap
 - pgvector (Python package) 0.5.1 (verified 2026-11-05, https://pypi.org/project/pgvector/)
 - sentence-transformers 6.2.0 (verified 2026-11-05, https://pypi.org/project/sentence-transformers/)
 - fastembed 0.9.1 (verified 2026-11-05, https://pypi.org/project/fastembed/)
-- ragas 0.4.3, last release January 2026 (verified 2026-11-05, https://pypi.org/project/ragas/); optional, see references/evaluation.md for the fair note
+- ragas security: GHSA-95ww-475f-pr4f (SSRF through `retrieved_contexts` in the Multi-Modal Faithfulness module, low severity) affects 0.2.3 to 0.4.3, and osv.dev lists no fixed version. Do not run the multi-modal faithfulness metrics on untrusted contexts (verified 2026-12-22, https://osv.dev/vulnerability/GHSA-95ww-475f-pr4f)
+- ragas 0.4.3 (0.4.4 is out; verified 2026-12-22, https://pypi.org/project/ragas/); optional, see references/evaluation.md for the fair note
 - Embedding and reranker model names in the references (bge-m3, nomic-embed-text, bge-reranker-v2-m3 and others): availability and dimensions unverified live; read each model card and https://ollama.com/library before use.
 - Ollama Cloud embedding availability: unverified; check https://docs.ollama.com before assuming it.
