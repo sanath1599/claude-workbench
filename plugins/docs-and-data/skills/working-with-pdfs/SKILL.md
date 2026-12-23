@@ -79,6 +79,6 @@ Never write over the original. Name outputs after the operation (`file.merged.pd
 
 ## Versions
 
-- pypdf 6.21.4 (verified 2026-11-05, https://pypi.org/project/pypdf/)
-- pdfplumber 0.11.10 (verified 2026-11-05, https://pypi.org/project/pdfplumber/)
+- pypdf 7.4.2 (verified 2026-12-23, https://github.com/py-pdf/pypdf/blob/main/CHANGELOG.md). Use 7.2.0 or newer: every version before 7.2.0 has GHSA-vxwm-8m4v-3m2w (HIGH, excessive memory use from crafted CMap entries), fixed in 7.2.0 (https://osv.dev/vulnerability/GHSA-vxwm-8m4v-3m2w). 7.0 dropped Python 3.9 and `cryptography<43`, and file identifiers are no longer deterministic, so do not compare output bytes between runs.
+- pdfplumber 0.11.11 (verified 2026-12-23, https://github.com/jsvine/pdfplumber/blob/stable/CHANGELOG.md)
 - poppler utilities (`pdftotext`, `pdftoppm`, `pdfinfo`) from the system package manager.
