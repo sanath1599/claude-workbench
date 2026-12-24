@@ -79,6 +79,6 @@ Never write over the original. Name outputs after the operation (`file.merged.pd
 
 ## Versions
 
-- pypdf 6.21.4 (verified 2026-11-05, https://pypi.org/project/pypdf/)
+- pypdf 7.4.2 (verified 2026-12-24, https://pypi.org/project/pypdf/). Install 7.2.0 or newer: GHSA-vxwm-8m4v-3m2w (HIGH, excessive memory from crafted CMap entries) affects every version before 7.2.0, including all of 6.x (https://osv.dev/vulnerability/GHSA-vxwm-8m4v-3m2w). 7.0 dropped Python 3.9 and cryptography below 43; 7.1 made `add_outline_item` keyword-only. Run untrusted PDFs under a memory limit regardless.
 - pdfplumber 0.11.10 (verified 2026-11-05, https://pypi.org/project/pdfplumber/)
 - poppler utilities (`pdftotext`, `pdftoppm`, `pdfinfo`) from the system package manager.
