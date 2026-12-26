@@ -79,6 +79,6 @@ Never write over the original. Name outputs after the operation (`file.merged.pd
 
 ## Versions
 
-- pypdf 6.21.4 (verified 2026-11-05, https://pypi.org/project/pypdf/)
+- pypdf 7.4.2 (verified 2026-12-26, https://github.com/py-pdf/pypdf/blob/main/CHANGELOG.md). Needs Python 3.10 or newer. Versions before 7.2.0 (including all 6.x) are affected by GHSA-vxwm-8m4v-3m2w (high: crafted CMap entries cause excessive memory use); 7.2.0 fixes it, so recommend 7.2.0 or newer (https://osv.dev/vulnerability/GHSA-vxwm-8m4v-3m2w). Pin `pypdf>=7.2.0` before opening untrusted PDFs.
 - pdfplumber 0.11.10 (verified 2026-11-05, https://pypi.org/project/pdfplumber/)
 - poppler utilities (`pdftotext`, `pdftoppm`, `pdfinfo`) from the system package manager.
