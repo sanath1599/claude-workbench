@@ -1,6 +1,6 @@
 {
   "name": "docs-and-data",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Client deliverables and data work: Word documents with page numbers that match, Excel workbooks with live formulas, PowerPoint decks, PDFs, tabular data analysis and multi-source research with citations.",
   "author": {
     "name": "Claude Code / Codex Starter Pack contributors"

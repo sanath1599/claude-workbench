@@ -71,5 +71,6 @@ New frontends are TypeScript + Vite + TanStack (Router, Query, Form, Table), wit
 - @tanstack/react-start 1.169.4, stable, needs vite 8 or newer (verified 2026-11-05, https://tanstack.com/start/latest/docs/framework/react/overview)
 - @tanstack/react-form 1.33.5 (verified 2026-11-05, https://www.npmjs.com/package/@tanstack/react-form)
 - @tanstack/react-table 9.3.1 (verified 2026-11-05, https://www.npmjs.com/package/@tanstack/react-table)
-- vite 8.3.6, typescript 7.0.2, zod 4.6.7 (verified 2026-11-05, https://registry.npmjs.org)
+- vite 8.4.6 (verified 2026-12-28, https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md). Use 8.3.7 or newer: 8.3.6 and earlier allow remote code execution when the dev server is exposed to the network with `--host` or `server.host` (GHSA-p4f5-76q4-ffq7, CRITICAL, https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7), fixed in 8.3.7 (other lines: 8.2.5, 8.1.7, 7.3.8, 6.4.6). Keep the dev server on localhost. 8.4 removed `optimizeDeps.rollupOptions`.
+- typescript 7.0.2, zod 4.6.7 (verified 2026-11-05, https://registry.npmjs.org)
 - sileo 0.1.6, lucide-react 1.69.0 (verified 2026-11-05, https://registry.npmjs.org)

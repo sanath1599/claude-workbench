@@ -79,6 +79,6 @@ Never write over the original. Name outputs after the operation (`file.merged.pd
 
 ## Versions
 
-- pypdf 6.21.4 (verified 2026-11-05, https://pypi.org/project/pypdf/)
+- pypdf 7.4.2 (verified 2026-12-28, https://github.com/py-pdf/pypdf/blob/main/CHANGELOG.md). Pin 7.2.0 or newer: earlier versions, including 6.21.4, allow excessive memory use from crafted CMap entries (GHSA-vxwm-8m4v-3m2w, HIGH, https://osv.dev/vulnerability/GHSA-vxwm-8m4v-3m2w), fixed in 7.2.0. 7.x drops Python 3.9 and `cryptography<43`, makes `add_outline_item` keyword-only, and deprecates boolean `remove_images`.
 - pdfplumber 0.11.10 (verified 2026-11-05, https://pypi.org/project/pdfplumber/)
 - poppler utilities (`pdftotext`, `pdftoppm`, `pdfinfo`) from the system package manager.
