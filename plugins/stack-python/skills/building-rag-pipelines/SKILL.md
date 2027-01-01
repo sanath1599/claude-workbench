@@ -187,6 +187,6 @@ Scripts (stdlib only): `python3 scripts/chunk.py FILE --max-chars 1200 --overlap
 - pgvector (Python package) 0.5.1 (verified 2026-11-05, https://pypi.org/project/pgvector/)
 - sentence-transformers 6.2.0 (verified 2026-11-05, https://pypi.org/project/sentence-transformers/)
 - fastembed 0.9.1 (verified 2026-11-05, https://pypi.org/project/fastembed/)
-- ragas 0.4.3, last release January 2026 (verified 2026-11-05, https://pypi.org/project/ragas/); optional, see references/evaluation.md for the fair note
+- ragas 0.4.4 (verified 2027-01-01, https://github.com/explodinggradients/ragas/releases); optional, see references/evaluation.md for the fair note. Use 0.4.4 or newer: 0.4.3 and earlier have an SSRF and local file read in `MultiModalFaithfulness` and `MultiModalRelevance` (GHSA-95ww-475f-pr4f, CVE-2026-6587, LOW), fixed in 0.4.4. Since 0.4.4, local image paths are not loaded unless you set `ALLOW_LOCAL_FILE_ACCESS` and `ALLOWED_IMAGE_BASE_DIR`. Known issue in 0.4.4: the `anthropic` 2.x SDK rejects the `temperature` and `top_p` values ragas can still send through LiteLLM, so judge with another provider if that fails.
 - Embedding and reranker model names in the references (bge-m3, nomic-embed-text, bge-reranker-v2-m3 and others): availability and dimensions unverified live; read each model card and https://ollama.com/library before use.
 - Ollama Cloud embedding availability: unverified; check https://docs.ollama.com before assuming it.
